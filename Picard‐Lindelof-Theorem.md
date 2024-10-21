@@ -19,6 +19,16 @@ structure IsPicardLindelof {E : Type*} [NormedAddCommGroup E] (v : ℝ → E →
 
 Notes:
 
+`{E : Type*} [NormedAddCommGroup E] (v : ℝ → E → E)`
+
 * `E` is the type of the state; they simply use a normed additive commutative group.
   * This seems general enough to cover vector-valued states?
-* 
+
+`(tMin t₀ tMax : ℝ)`
+
+* They consider a solution on the interval $[t_{\min}, t_{\max}]$ with $t_0 \in [t_{\min}, t_{\max}]$. So both forward and backward in time.
+
+`ht₀ : t₀ ∈ Icc tMin tMax`
+
+* This specifies that $t_0 \in [t_{\min}, t_{\max}]$. The [`Icc` type](https://github.com/jusevitch/mathlib4/blob/13d0934bbc04883bc4edb521cbbb24920db26fb7/Mathlib/Order/Interval/Set/Basic.lean#L53-L55) represents a closed interval. They create an instance of the type called `ht0` to represent the hypothesis; i.e. they assume that it's true.
+
